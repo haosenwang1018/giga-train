@@ -22,7 +22,8 @@ def pack_data(video_dir: str, save_dir: str) -> None:
     video_writer = FileWriter(os.path.join(save_dir, 'videos'))
     for idx in tqdm(range(len(video_paths))):
         anno_file = video_paths[idx].replace('.mp4', '.txt')
-        prompt = open(anno_file, 'r').read().strip()
+        with open(anno_file, 'r') as f:
+            prompt = f.read().strip()
         label_dict = dict(data_index=idx, prompt=prompt)
         label_writer.write_dict(label_dict)
         video_writer.write_video(idx, video_paths[idx])
